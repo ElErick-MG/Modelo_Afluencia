@@ -245,7 +245,7 @@ Este proyecto está preconfigurado para desplegarse fácilmente en **[Railway](h
 
 Desarrollado por **Erick Alpusig** ([@ElErick-MG](https://github.com/ElErick-MG))  
 Escuela Politécnica Nacional (EPN) — Quito, Ecuador 🇪🇨  
-✉️ Contacto: erick.alpusig@epn.edu.ec
+✉️ Contacto: erickdevlml@gmail.com
 
 ---
 
