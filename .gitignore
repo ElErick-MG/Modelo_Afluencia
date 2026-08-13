@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment / local settings
+.env
+.env.*
+*.local
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build / logs
+*.log
+build/
+dist/
+*.sqlite3
+
+# Project source and required model artifacts
+# Los archivos de modelo/exportación se mantienen porque son parte funcional del sistema y
+# deben poder reproducirse en GitHub sin depender de un entorno local.
+
+# Optional/generated local files
+*.bak
+*.tmp
+
+# Keep only source and docs in GitHub (do not ignore project assets needed for execution)

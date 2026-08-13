@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modelo de Afluencia Turística</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Predicción inteligente</p>
+          <h1>Modelo de Afluencia Turística en Ecuador</h1>
+        </div>
+        <span class="status-pill" id="statusPill">Cargando modelo...</span>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <h2>Parámetros del escenario</h2>
+          <form id="predictionForm">
+            <div class="field-grid">
+              <label>
+                Provincia
+                <select name="provincia">
+                  {% for provincia in provincias %}
+                    <option value="{{ provincia }}" {% if provincia == 'Pichincha' %}selected{% endif %}>{{ provincia }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+
+              <label>
+                Mes
+                <select name="Mes">
+                  {% for mes in meses %}
+                    <option value="{{ mes.value }}" {% if mes.value == 8 %}selected{% endif %}>{{ mes.label }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+
+              <label>
+                Día de la semana
+                <select name="Dia_Semana_Encoded">
+                  {% for dia in dias_semana %}
+                    <option value="{{ dia.value }}" {% if dia.value == 6 %}selected{% endif %}>{{ dia.label }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+
+              <label>
+                Trimestre
+                <select name="Trimestre">
+                  {% for trimestre in trimestres %}
+                    <option value="{{ trimestre.value }}" {% if trimestre.value == 3 %}selected{% endif %}>{{ trimestre.label }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+
+              <label>
+                Temporada turística
+                <select name="Temporada_Turistica_Encoded">
+                  {% for temporada in temporadas %}
+                    <option value="{{ temporada.value }}" {% if temporada.value == 2 %}selected{% endif %}>{{ temporada.label }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+
+              <label>
+                Cobertura cantonal
+                <input type="number" name="Cobertura_Cantonal" min="0" max="1" value="1" />
+              </label>
+
+              <label>
+                Descripción codificada
+                <input type="number" name="Descripcion_Encoded" min="0" max="5" value="1" />
+              </label>
+
+              <label>
+                Diversidad de actividades
+                <input type="number" name="Diversidad_Actividades" min="1" max="10" value="3" />
+              </label>
+            </div>
+
+            <div class="checkbox-grid">
+              <label class="check-item"><input type="checkbox" name="Es_Feriado" value="1" /> Feriado</label>
+              <label class="check-item"><input type="checkbox" name="Es_Vacaciones" value="1" checked /> Vacaciones</label>
+              <label class="check-item"><input type="checkbox" name="Es_Normal" value="1" /> Día normal</label>
+              <label class="check-item"><input type="checkbox" name="Es_Puente" value="1" /> Puente</label>
+            </div>
+
+            <button type="submit" class="primary-btn">Probar predicción</button>
+          </form>
+        </section>
+
+        <section class="panel result-panel">
+          <h2>Resultado del modelo</h2>
+          <div class="score-card">
+            <div class="score-value" id="afluenciaValue">--</div>
+            <div class="score-meta">
+              <span id="categoriaBadge">--</span>
+              <span id="emojiBadge">--</span>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric-box">
+              <span>Predicción base</span>
+              <strong id="baseValue">--</strong>
+            </div>
+            <div class="metric-box">
+              <span>Factor total</span>
+              <strong id="factorValue">--</strong>
+            </div>
+          </div>
+
+          <div class="insight-box">
+            <h3>Recomendación</h3>
+            <p id="recomendacionText">Ejecuta una predicción para ver el resultado del modelo.</p>
+          </div>
+
+          <div class="insight-box">
+            <h3>Factores aplicados</h3>
+            <ul id="factoresList">
+              <li>Provincia: --</li>
+              <li>Día de semana: --</li>
+              <li>Vacaciones: --</li>
+              <li>Estacional: --</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

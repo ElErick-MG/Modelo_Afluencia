@@ -67,16 +67,23 @@ graph TD
 Modelo_Afluencia/
 ├── LICENSE                     # Licencia MIT del proyecto
 ├── README.md                   # Documentación principal del repositorio
-└── railway_deploy/             # Código fuente de la API y recursos del modelo
-    ├── app.py                  # Servidor Flask principal y rutas API
-    ├── Procfile                # Comando de arranque para Gunicorn en Railway
-    ├── railway.toml            # Configuración de despliegue Railway
-    ├── requirements.txt        # Dependencias de Python
-    ├── README.md               # Notas técnicas de despliegue
-    └── modelo_api_export/      # Modelos y metadatos exportados
-        ├── features_modelo.json        # Definición de las 11 features del modelo
-        ├── modelo_turismo_ecuador.pkl  # Modelo serializado
-        └── patrones_correccion.json    # Factores regionalizados y estacionales
+├── .gitignore                  # Exclusiones para repositorio GitHub
+├── ui_app.py                   # Interfaz gráfica local para pruebas del modelo
+├── templates/                  # Plantillas HTML de la UI
+│   └── index.html              # Dashboard interactivo de predicción
+├── static/                     # Archivos frontend de la UI
+│   ├── styles.css              # Estilos visuales de la interfaz
+│   └── script.js               # Lógica del formulario y llamadas al backend
+├── railway_deploy/             # Código fuente de la API y recursos del modelo
+│   ├── app.py                  # Servidor Flask principal y rutas API
+│   ├── Procfile                # Comando de arranque para Gunicorn en Railway
+│   ├── railway.toml            # Configuración de despliegue Railway
+│   ├── requirements.txt        # Dependencias de Python
+│   ├── README.md               # Notas técnicas de despliegue
+│   └── modelo_api_export/      # Modelos y metadatos exportados
+│       ├── features_modelo.json        # Definición de las 11 features del modelo
+│       ├── modelo_turismo_ecuador.pkl  # Modelo serializado
+│       └── patrones_correccion.json    # Factores regionalizados y estacionales
 ```
 
 ---
@@ -209,11 +216,34 @@ curl -X POST https://tu-app.railway.app/predict \
    pip install -r requirements.txt
    ```
 
-4. **Ejecutar el servidor local:**
+4. **Ejecutar la API local (backend):**
    ```bash
+   cd railway_deploy
    python app.py
    ```
    La API estará accesible en `http://localhost:5000`.
+
+5. **Ejecutar la interfaz gráfica local para pruebas del modelo:**
+   ```bash
+   cd ..
+   python ui_app.py
+   ```
+   La UI estará disponible en `http://127.0.0.1:5001`.
+
+   > Esta interfaz es una prueba local separada y no modifica el despliegue de Railway. Reutiliza el mismo modelo y los mismos archivos exportados de la carpeta `railway_deploy/modelo_api_export`.
+
+---
+
+## 🖥️ Interfaz de Pruebas Local
+
+Se añadió una interfaz web con estilo moderno para probar el modelo de predicción sin necesitar herramientas externas ni “datos quemados”. La UI permite:
+
+- seleccionar provincia, mes, temporada y tipo de día
+- activar banderas como feriado, vacaciones o puente
+- enviar la solicitud real al modelo entrenado
+- visualizar la afluencia estimada, categoría, recomendación y factores aplicados
+
+Esto facilita validación manual del comportamiento real del sistema antes de integrarlo con flujos externos o despliegues en producción.
 
 ---
 
